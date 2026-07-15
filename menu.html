@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Меню — Bu&Khari</title>
+<meta name="description" content="Полное меню Bu&Khari: винная карта из 45+ натуральных грузинских вин и авторская кухня.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#141210; --charcoal-2:#1c1916; --wine:#5e1a22; --wine-bright:#8a2a35;
+    --teal:#1f4d47; --teal-bright:#2f7267; --cream:#efe7d8; --cream-dim:#c9bfab;
+    --gold:#c8a15e; --line: rgba(239,231,216,0.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--charcoal);color:var(--cream);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:500;}
+  .eyebrow{text-transform:uppercase;letter-spacing:0.28em;font-size:0.72rem;color:var(--gold);font-weight:600;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 6vw;}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+    padding:1rem 6vw;background:rgba(20,18,16,0.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+    gap:1.2rem;
+  }
+  .brand{display:flex;align-items:center;gap:0.9rem;font-family:'Fraunces',serif;font-size:1.4rem;}
+  .brand img{
+    width:52px;height:52px;border-radius:50%;background:var(--cream);object-fit:contain;padding:6px;
+    border:1.5px solid var(--gold);box-shadow:0 0 0 4px rgba(200,161,94,0.14), 0 6px 18px rgba(0,0,0,0.4);
+    transition:transform .4s ease, box-shadow .4s ease;
+  }
+  .brand:hover img{transform:scale(1.06) rotate(-4deg);box-shadow:0 0 0 5px rgba(200,161,94,0.22), 0 6px 18px rgba(0,0,0,0.45);}
+  .nav-wrap{display:flex;align-items:center;gap:1.4rem;margin-left:auto;}
+  nav{display:flex;gap:2.4rem;align-items:center;}
+  nav a{font-size:0.86rem;letter-spacing:0.04em;text-transform:uppercase;position:relative;padding-bottom:4px;color:var(--cream-dim);transition:color .3s;}
+  nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .35s ease;}
+  nav a:hover, nav a.active{color:var(--cream);}
+  nav a:hover::after, nav a.active::after{width:100%;}
+  .nav-cta{border:1px solid var(--gold);padding:0.6rem 1.3rem;border-radius:2px;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold)!important;}
+  .nav-cta::after{display:none;} .nav-cta:hover{background:var(--gold);color:var(--charcoal)!important;}
+  .lang-switch{display:flex;gap:0.3rem;}
+  .lang-btn{
+    background:transparent;border:1px solid var(--line);color:var(--cream-dim);
+    font-family:'Manrope',sans-serif;font-size:0.72rem;letter-spacing:0.06em;font-weight:600;
+    padding:0.42rem 0.7rem;border-radius:2px;cursor:pointer;transition:all .3s ease;
+  }
+  .lang-btn.active{background:var(--gold);border-color:var(--gold);color:var(--charcoal);}
+  .lang-btn:not(.active):hover{border-color:var(--gold);color:var(--cream);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:120;}
+  .burger span{width:26px;height:1.5px;background:var(--cream);transition:.3s;}
+
+  .page-hero{
+    padding:11rem 0 4rem;text-align:center;position:relative;
+    background:linear-gradient(rgba(20,18,16,0.75), rgba(20,18,16,0.97)), url('img/wine-wall.jpg') center 30%/cover;
+  }
+  .page-hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:0.8rem 0 1rem;}
+  .page-hero p{color:var(--cream-dim);max-width:52ch;margin:0 auto;line-height:1.7;}
+
+  .tabs{display:flex;justify-content:center;gap:0.8rem;margin:2.6rem 0 0;flex-wrap:wrap;}
+  .tab-btn{
+    padding:0.85rem 2.1rem;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--cream-dim);
+    font-family:'Manrope',sans-serif;font-size:0.85rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;
+    transition:all .35s ease;
+  }
+  .tab-btn.active{background:var(--gold);border-color:var(--gold);color:var(--charcoal);font-weight:600;}
+  .tab-btn:not(.active):hover{border-color:var(--gold);color:var(--cream);}
+
+  .panel{display:none;padding:5rem 0 7rem;animation:fadeUp .6s ease;}
+  .panel.active{display:block;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+  .cat-nav{display:flex;flex-wrap:wrap;gap:0.6rem;justify-content:center;margin-bottom:4rem;}
+  .cat-nav a{
+    font-size:0.76rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--cream-dim);
+    border:1px solid var(--line);padding:0.5rem 1rem;border-radius:20px;transition:all .3s ease;
+  }
+  .cat-nav a:hover{color:var(--charcoal);background:var(--cream-dim);border-color:var(--cream-dim);}
+
+  .category{margin-bottom:4rem;scroll-margin-top:120px;}
+  .category-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:0.6rem;}
+  .category-head h2{font-size:1.7rem;color:var(--gold);}
+  .category-sub{color:var(--cream-dim);font-size:0.88rem;margin-bottom:1.8rem;}
+
+  .wine-col-labels{display:flex;justify-content:flex-end;gap:2.4rem;font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:0.6rem;padding-right:0.2rem;}
+  .wine-col-labels span{width:4.4rem;text-align:right;}
+
+  /* Two-column newspaper-style item lists */
+  .item-list{columns:2;column-gap:3rem;}
+
+  .item-row{
+    display:flex;align-items:baseline;gap:1rem;padding:1.05rem 0;border-bottom:1px dashed var(--line);
+    break-inside:avoid;-webkit-column-break-inside:avoid;
+  }
+  .item-row .name-block{flex:1;min-width:0;}
+  .item-row .iname{font-family:'Fraunces',serif;font-size:1.08rem;}
+  .item-row .idesc{color:var(--cream-dim);font-size:0.83rem;margin-top:0.25rem;line-height:1.5;}
+  .item-row .prices{display:flex;gap:1.1rem;flex-shrink:0;}
+  .item-row .prices .p{width:4.4rem;text-align:right;font-family:'Fraunces',serif;color:var(--cream);font-size:0.98rem;white-space:nowrap;}
+  .item-row .prices .p.empty{color:transparent;}
+  .item-row .prices .p small{display:block;font-family:'Manrope',sans-serif;font-size:0.58rem;color:var(--cream-dim);text-transform:uppercase;letter-spacing:0.06em;}
+  .item-row:hover{border-bottom-color:var(--gold);}
+  .item-row:hover .iname{color:var(--gold);}
+
+  .food-row .prices{gap:0;}
+  .food-row .prices .p{width:auto;font-size:1.05rem;}
+
+  .service-note{text-align:center;color:var(--cream-dim);font-size:0.82rem;margin-top:2rem;letter-spacing:0.04em;}
+
+  .wine-cta{
+    margin-top:4rem;padding:3.5rem 3rem;border:1px solid var(--line);border-radius:3px;text-align:center;
+    background:var(--charcoal-2);
+  }
+  .wine-cta h3{font-size:1.6rem;margin-bottom:0.8rem;}
+  .wine-cta p{color:var(--cream-dim);max-width:50ch;margin:0 auto 1.6rem;line-height:1.7;}
+  .btn{display:inline-flex;align-items:center;gap:0.6rem;padding:0.9rem 1.8rem;border-radius:2px;font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;transition:all .35s ease;border:1px solid transparent;}
+  .btn-solid{background:var(--gold);color:var(--charcoal);}
+  .btn-solid:hover{background:var(--cream);transform:translateY(-2px);}
+
+  footer{padding:3.5rem 0 2rem;border-top:1px solid var(--line);text-align:center;color:var(--cream-dim);font-size:0.82rem;}
+  footer a{color:var(--gold);}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (max-width:760px){
+    nav{position:fixed;top:0;right:0;height:100svh;width:78vw;max-width:340px;background:var(--charcoal-2);
+      flex-direction:column;justify-content:center;align-items:flex-start;padding:0 3rem;gap:1.6rem;
+      transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.7,.2,1);border-left:1px solid var(--line);}
+    nav.open{transform:translateX(0);}
+    .burger{display:flex;}
+    .item-list{columns:1;}
+    .item-row{flex-direction:column;gap:0.4rem;}
+    .item-row .prices{align-self:flex-end;}
+    .wine-col-labels{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <a href="index.html" class="brand"><img src="img/logo.jpg" alt="Bu&Khari">Bu&Khari</a>
+  <div class="nav-wrap">
+    <nav id="mainNav">
+      <a href="index.html" data-ru="Главная" data-en="Home">Главная</a>
+      <a href="menu.html" class="active" data-ru="Меню" data-en="Menu">Меню</a>
+      <a href="gallery.html" data-ru="Галерея" data-en="Gallery">Галерея</a>
+      <a href="contacts.html" data-ru="Контакты" data-en="Contacts">Контакты</a>
+      <a href="https://www.instagram.com/budakhari.tbilisi" target="_blank" rel="noopener" class="nav-cta">Instagram</a>
+    </nav>
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn active" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Wine & Kitchen</span>
+    <h1 data-ru="Меню" data-en="Menu">Меню</h1>
+    <p data-ru="45+ натуральных вин из грузинских микрозон и авторская кухня, где Тбилиси встречается с Азией и Средиземноморьем. Все цены — в грузинских лари (GEL)." data-en="45+ natural wines from Georgia's microzones and a kitchen where Tbilisi meets Asia and the Mediterranean. All prices in Georgian Lari (GEL).">45+ натуральных вин из грузинских микрозон и авторская кухня, где Тбилиси встречается с Азией и Средиземноморьем. Все цены — в грузинских лари (GEL).</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="wine" data-ru="Винная карта" data-en="Wine List">Винная карта</button>
+    <button class="tab-btn" data-tab="food" data-ru="Кухня" data-en="Kitchen">Кухня</button>
+  </div>
+</div>
+
+<!-- WINE PANEL -->
+<div class="panel active" id="panel-wine">
+  <div class="wrap">
+    <div class="cat-nav">
+      <a href="#w-petnat" data-ru="Пет-нат и игристые" data-en="Pét-Nat & Sparkling">Пет-нат и игристые</a>
+      <a href="#w-white" data-ru="Белые" data-en="White">Белые</a>
+      <a href="#w-amber" data-ru="Оранжевые (Amber)" data-en="Amber (Orange)">Оранжевые (Amber)</a>
+      <a href="#w-red" data-ru="Красные" data-en="Red">Красные</a>
+    </div>
+
+    <div class="category" id="w-petnat">
+      <div class="category-head"><h2 class="reveal" data-ru="Пет-нат и игристые" data-en="Pét-Nat & Sparkling">Пет-нат и игристые</h2></div>
+      <p class="category-sub reveal" data-ru="Fruit-Nat и Pet-Nat — молодые, живые, лёгкая шипучесть без дозажа" data-en="Fruit-Nat and Pét-Nat — young, lively wines with a light natural fizz, no dosage">Fruit-Nat и Pet-Nat — молодые, живые, лёгкая шипучесть без дозажа</p>
+      <div class="wine-col-labels reveal"><span data-ru="Бокал" data-en="Glass">Бокал</span><span data-ru="Бутылка" data-en="Bottle">Бутылка</span></div>
+      <div id="wine-petnat" class="item-list"></div>
+    </div>
+
+    <div class="category" id="w-white">
+      <div class="category-head"><h2 class="reveal" data-ru="Белые" data-en="White">Белые</h2></div>
+      <div class="wine-col-labels reveal"><span data-ru="Бокал" data-en="Glass">Бокал</span><span data-ru="Бутылка" data-en="Bottle">Бутылка</span></div>
+      <div id="wine-white" class="item-list"></div>
+    </div>
+
+    <div class="category" id="w-amber">
+      <div class="category-head"><h2 class="reveal" data-ru="Оранжевые (Amber)" data-en="Amber (Orange)">Оранжевые (Amber)</h2></div>
+      <p class="category-sub reveal" data-ru="Белые сорта на мезге — танинность и глубина цвета" data-en="White grapes fermented on their skins — tannic structure and deep colour">Белые сорта на мезге — танинность и глубина цвета</p>
+      <div class="wine-col-labels reveal"><span data-ru="Бокал" data-en="Glass">Бокал</span><span data-ru="Бутылка" data-en="Bottle">Бутылка</span></div>
+      <div id="wine-amber" class="item-list"></div>
+    </div>
+
+    <div class="category" id="w-red">
+      <div class="category-head"><h2 class="reveal" data-ru="Красные" data-en="Red">Красные</h2></div>
+      <div class="wine-col-labels reveal"><span data-ru="Бокал" data-en="Glass">Бокал</span><span data-ru="Бутылка" data-en="Bottle">Бутылка</span></div>
+      <div id="wine-red" class="item-list"></div>
+    </div>
+
+    <div class="wine-cta reveal">
+      <h3 data-ru="Не знаете, что выбрать?" data-en="Not sure what to choose?">Не знаете, что выбрать?</h3>
+      <p data-ru="Сомелье Bu&Khari подберёт вино под настроение и блюдо — расскажите, что любите, и получите личную рекомендацию за столом." data-en="The Bu&Khari sommelier will match a wine to your mood and dish — tell us what you like and get a personal recommendation at the table.">Сомелье Bu&Khari подберёт вино под настроение и блюдо — расскажите, что любите, и получите личную рекомендацию за столом.</p>
+      <a href="contacts.html" class="btn btn-solid" data-ru="Забронировать столик" data-en="Reserve a Table">Забронировать столик</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOD PANEL -->
+<div class="panel" id="panel-food">
+  <div class="wrap">
+    <div class="cat-nav">
+      <a href="#f-starters" data-ru="Закуски и сеты" data-en="Starters & Sets">Закуски и сеты</a>
+      <a href="#f-sea" data-ru="Морепродукты и роллы" data-en="Seafood & Rolls">Морепродукты и роллы</a>
+      <a href="#f-tacos" data-ru="Тако" data-en="Tacos">Тако</a>
+      <a href="#f-salads" data-ru="Салаты и супы" data-en="Salads & Soups">Салаты и супы</a>
+      <a href="#f-mains" data-ru="Горячее" data-en="Mains">Горячее</a>
+      <a href="#f-desserts" data-ru="Десерты" data-en="Desserts">Десерты</a>
+    </div>
+
+    <div class="category" id="f-starters">
+      <div class="category-head"><h2 class="reveal" data-ru="Закуски и сеты" data-en="Starters & Sets">Закуски и сеты</h2></div>
+      <div id="food-starters" class="item-list"></div>
+    </div>
+    <div class="category" id="f-sea">
+      <div class="category-head"><h2 class="reveal" data-ru="Морепродукты и роллы" data-en="Seafood & Rolls">Морепродукты и роллы</h2></div>
+      <div id="food-sea" class="item-list"></div>
+    </div>
+    <div class="category" id="f-tacos">
+      <div class="category-head"><h2 class="reveal" data-ru="Тако" data-en="Tacos">Тако</h2></div>
+      <div id="food-tacos" class="item-list"></div>
+    </div>
+    <div class="category" id="f-salads">
+      <div class="category-head"><h2 class="reveal" data-ru="Салаты и супы" data-en="Salads & Soups">Салаты и супы</h2></div>
+      <div id="food-salads" class="item-list"></div>
+    </div>
+    <div class="category" id="f-mains">
+      <div class="category-head"><h2 class="reveal" data-ru="Горячее" data-en="Mains">Горячее</h2></div>
+      <div id="food-mains" class="item-list"></div>
+    </div>
+    <div class="category" id="f-desserts">
+      <div class="category-head"><h2 class="reveal" data-ru="Десерты" data-en="Desserts">Десерты</h2></div>
+      <div id="food-desserts" class="item-list"></div>
+    </div>
+
+    <p class="service-note reveal" data-ru="+10% сервисный сбор ко всем заказам кухни" data-en="+10% service charge applies to all kitchen orders">+10% сервисный сбор ко всем заказам кухни</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Bu&Khari · пр. Руставели 37, Тбилиси · <a href="tel:+995591121105">+995 591 12 11 05</a> · <a href="contacts.html" data-ru="Контакты" data-en="Contacts">Контакты</a></p>
+  </div>
+</footer>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-'+btn.dataset.tab).classList.add('active');
+      revealCheck();
+    });
+  });
+
+  // Mobile nav
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('mainNav');
+  burger.addEventListener('click', () => { nav.classList.toggle('open'); });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold:0.1 });
+  function revealCheck(){ document.querySelectorAll('.reveal').forEach(el => io.observe(el)); }
+  revealCheck();
+
+  // ---- DATA (real menu, prices in GEL) ----
+  const wine = {
+    petnat: [
+      ['Fruit-Nat Cold Brew','Classic Fruit-Nat / Georgia','',35],
+      ['Fruit-Nat Citrus','Classic Fruit-Nat / Georgia',7,35],
+      ['Fruit-Nat Feijoa','Classic Fruit-Nat / Georgia',7,35],
+      ['M.A.D. Melon','M.A.D Fruit-Nat / Georgia',7,35],
+      ['M.A.D. Tomato','M.A.D Fruit-Nat / Georgia','',50],
+      ['Tsitska Pet Nat 2022','Bubbles / Imereti',10,50],
+      ['Dzelshavi / Otskhanuri Sapere Pet Nat Rosé 2021','Bubbles / Kartli',10,50],
+      ['Chinuri Pet Nat 2022','Bubbles / Kartli',10,50],
+      ['Goruli Mtsvane Pet Nat 2022','Bubbles / Kartli',10,50],
+      ['Tsolikouri Pet Nat 2022','Bubbles / Ajara',10,50],
+      ['Tsolukouri Pet Nat 2021','Bubbles / Guria','',65],
+      ['Bazaleti Classic Method 2021','Bubbles / Imereti','',100],
+    ],
+    white: [
+      ['Tsitska 2021','White / Imereti','',60],
+      ['Tsolikouri Tuzi 2021','White / Imereti',10,50],
+      ['Chinuri 2021','White / Kartli',10,50],
+      ['Mtsvane Manavi 2021','White / Kakheti',10,50],
+      ['Tsolikouri Vani 2019','White / Imereti','',70],
+      ['Tsitska Tuzi 2019','White / Imereti','',70],
+    ],
+    amber: [
+      ['Goruli Mtsvane Carbo 2021','Amber / Kartli',10,50],
+      ['Khikhvi 2022','Amber / Kakheti',12,60],
+      ['Krakhuna Amber 2019','Amber / Imereti','',60],
+      ['Krakhuna Amber 2020','Amber / Imereti',10,50],
+      ['Rkatsiteli Carbo 2021','Amber / Kakheti',10,50],
+      ['Pinot Blanc / Aligote 2022','Amber / Kartli','',50],
+      ['Kisi 2022','Amber / Kakheti','',60],
+      ['Rkatsiteli Tsinandali 2022','Amber / Kakheti','',60],
+      ['Rkatsiteli 2019','Amber / Kakheti','',45],
+      ['Tsitska Amber 2020','Amber / Imereti','',70],
+    ],
+    red: [
+      ['Saperavi 2018','Red / Kakheti','',70],
+      ['Saperavi Artana 2021','Red / Kakheti',15,70],
+      ['Muscat Red 2020','Red / Kakheti','',80],
+      ['Dzelshavi / Tavkveri 2019','Red / Imereti','',50],
+      ['Otskhanuri Sapere 2016','Red / Imereti','',120],
+      ['Otskhanuri Sapere 2020','Red / Imereti','',70],
+      ['Otskhanuri Sapere 2021','Red / Imereti',15,70],
+      ['Aleksandrouli 2019','Red / Imereti','',70],
+      ['Dzelshavi 2020','Red / Kartli','',50],
+      ['Chkhaveri 2021','Red / Guria','',70],
+      ['Pinot Noir 2022','Red / Kartli','',70],
+      ['Saperavi 2019','Red / Kakheti','',60],
+      ['Aladasturi 2020','Red / Imereti','',100],
+      ['Cabernet Franc 2021','Red / Imereti','',65],
+      ['Ojaleshi Sviri 2021','Red / Imereti',15,70],
+      ['Aleksandrouli 2021','Red / Imereti','',60],
+      ['Aladasturi 2021','Red / Imereti',15,70],
+    ],
+  };
+
+  function renderWine(id, rows, lang){
+    const glassLabel = lang==='en' ? 'Glass' : 'Бокал';
+    const bottleLabel = lang==='en' ? 'Bottle' : 'Бутылка';
+    document.getElementById(id).innerHTML = rows.map(([name,region,glass,bottle])=>`
+      <div class="item-row">
+        <div class="name-block"><div class="iname">${name}</div><div class="idesc">${region}</div></div>
+        <div class="prices">
+          <span class="p ${glass===''?'empty':''}">${glass ? glass+' GEL' : '—'}<small>${glassLabel}</small></span>
+          <span class="p">${bottle} GEL<small>${bottleLabel}</small></span>
+        </div>
+      </div>`).join('');
+  }
+  function renderAllWine(lang){
+    renderWine('wine-petnat', wine.petnat, lang);
+    renderWine('wine-white', wine.white, lang);
+    renderWine('wine-amber', wine.amber, lang);
+    renderWine('wine-red', wine.red, lang);
+  }
+
+  const food = {
+    starters: [
+      ['Meze set','Ассорти закусок шефа на компанию','Assorted starters, shared', 25],
+      ['Meze set vegan','Матбуча, паштет из грибов, бабагануш, икра из цукини','Matbucha, mushroom pâté, babaganoush, zucchini caviar', 18],
+      ['Fish set','Сет из рыбных закусок дня','Selection of fish starters', 40],
+      ['Hummus / Shoti bread','Хумус с грузинским шоти-хлебом','Hummus with Georgian shoti bread', 15],
+      ['Babaganoush / Puri','Бабагануш из печёного баклажана с пури','Roasted eggplant babaganoush with puri bread', 15],
+      ['Rachin tomatoes carpaccio','Карпаччо из рачинских томатов, кешью, соус базилик','Racha tomato carpaccio, cashew, basil sauce', 15],
+      ['Tomato ceviche','Севиче из томатов','Tomato ceviche', 10],
+      ['Kimchi cucumbers','Огурцы кимчи','Kimchi cucumbers', 10],
+    ],
+    sea: [
+      ['Salmon ceviche','Севиче из лосося','Salmon ceviche', 25],
+      ['Tuna ceviche / green béchamel','Севиче из тунца, зелёный бешамель','Tuna ceviche, green béchamel', 30],
+      ['Eggplant shrimp','Баклажан с креветкой','Eggplant with shrimp', 25],
+      ['Shrimps / ponzu sauce','Креветки, соус понзу','Shrimp, ponzu sauce', 24],
+      ['Tempura shrimp','Креветка темпура, острый соус мацухиса','Shrimp tempura, spicy Matsuhisa sauce', 25],
+      ['Spring roll salmon','Спринг-ролл с лососем, соус мацухиса и острый соус','Salmon spring roll, Matsuhisa & spicy sauce', 21],
+      ['Spring roll eelfish','Спринг-ролл с угрём, соус мацухиса и острый соус','Eel spring roll, Matsuhisa & spicy sauce', 25],
+      ['Zucchini roll / eel','Ролл из цукини с угрём, соус мацухиса','Zucchini roll with eel, Matsuhisa sauce', 22],
+      ['Mackerel smørrebrød','Скандинавский бутерброд со скумбрией','Scandinavian open sandwich with mackerel', 25],
+      ['Vegetable smørrebrød','Скандинавский бутерброд с овощами','Scandinavian open sandwich with vegetables', 12],
+    ],
+    tacos: [
+      ['Eelfish taco','Тако с угрём','Eel taco', 30],
+      ['Salmon taco','Тако с лососем','Salmon taco', 25],
+      ['Jamon taco','Тако с хамоном','Jamón taco', 24],
+    ],
+    salads: [
+      ['Mixed salad / duck fillet / orange','Микс-салат, филе утки, апельсин','Mixed greens, duck fillet, orange', 24],
+      ['Mixed salad / tuna fillet / parmesan','Микс-салат, филе тунца, пармезан','Mixed greens, tuna fillet, parmesan', 37],
+      ['Laksa soup','Суп лакса','Laksa soup', 25],
+      ['Tom Kha','Суп том-кха','Tom Kha soup', 20],
+      ['Scandinavian seafood soup','Скандинавский суп с морепродуктами','Scandinavian seafood soup', 20],
+      ['Cold beet soup','Холодный свекольный суп','Chilled beetroot soup', 14],
+    ],
+    mains: [
+      ['Vitello / veal tongue / tomato','Вителло, телячий язык, томат','Vitello tonnato, veal tongue, tomato', 25],
+      ['Beef cheeks / cabbage leaf / cauliflower purée','Говяжьи щёки, капустный лист, пюре из цветной капусты','Braised beef cheeks, cabbage leaf, cauliflower purée', 35],
+      ['Tonkatsu / unagi / Asia salad','Тонкацу, унаги, азиатский салат','Tonkatsu, unagi, Asian-style salad', 30],
+      ['Mackerel / vegetable caviar / pickled cucumber','Скумбрия, овощная икра, маринованный огурец','Mackerel, vegetable caviar, pickled cucumber', 30],
+      ['Salmon steak / cauliflower purée / bisque sauce','Стейк лосося, пюре из цветной капусты, соус биск','Salmon steak, cauliflower purée, bisque sauce', 40],
+      ['Tuna steak / rachin tomato sauce / pickled vegetables','Стейк тунца, соус из рачинских томатов, маринованные овощи','Tuna steak, Racha tomato sauce, pickled vegetables', 43],
+      ['Duck fillet / sweet potato purée / blackcurrant sauce','Филе утки, пюре из батата, соус из чёрной смородины','Duck fillet, sweet potato purée, blackcurrant sauce', 46],
+    ],
+    desserts: [
+      ['Cheesecake','Чизкейк','Cheesecake', 13],
+      ['Brownie','Брауни','Brownie', 13],
+    ],
+  };
+
+  function renderFood(id, rows, lang){
+    document.getElementById(id).innerHTML = rows.map(([name,descRu,descEn,price])=>`
+      <div class="item-row food-row">
+        <div class="name-block"><div class="iname">${name}</div><div class="idesc">${lang==='en'?descEn:descRu}</div></div>
+        <div class="prices"><span class="p">${price} GEL</span></div>
+      </div>`).join('');
+  }
+  function renderAllFood(lang){
+    renderFood('food-starters', food.starters, lang);
+    renderFood('food-sea', food.sea, lang);
+    renderFood('food-tacos', food.tacos, lang);
+    renderFood('food-salads', food.salads, lang);
+    renderFood('food-mains', food.mains, lang);
+    renderFood('food-desserts', food.desserts, lang);
+  }
+
+  // ---- Language switching ----
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+    document.querySelectorAll('[data-ru]').forEach(el=>{ el.textContent = lang==='en' ? el.dataset.en : el.dataset.ru; });
+    renderAllWine(lang);
+    renderAllFood(lang);
+    setTimeout(revealCheck, 50);
+    localStorage.setItem('bkLang', lang);
+  }
+  document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click', ()=>setLang(b.dataset.lang)));
+  setLang(localStorage.getItem('bkLang') || 'ru');
+</script>
+
+</body>
+</html>

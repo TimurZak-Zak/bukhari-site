@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Галерея — Bu&Khari</title>
+<meta name="description" content="Фотогалерея Bu&Khari: интерьер, винный шоп и атмосфера бара на проспекте Руставели, Тбилиси.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#141210; --charcoal-2:#1c1916; --wine:#5e1a22; --teal:#1f4d47;
+    --cream:#efe7d8; --cream-dim:#c9bfab; --gold:#c8a15e; --line: rgba(239,231,216,0.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--charcoal);color:var(--cream);font-family:'Manrope',sans-serif;-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;}
+  .eyebrow{text-transform:uppercase;letter-spacing:0.28em;font-size:0.72rem;color:var(--gold);font-weight:600;}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 6vw;}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+    padding:1rem 6vw;background:rgba(20,18,16,0.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+    gap:1.2rem;
+  }
+  .brand{display:flex;align-items:center;gap:0.9rem;font-family:'Fraunces',serif;font-size:1.4rem;}
+  .brand img{
+    width:52px;height:52px;border-radius:50%;background:var(--cream);object-fit:contain;padding:6px;
+    border:1.5px solid var(--gold);box-shadow:0 0 0 4px rgba(200,161,94,0.14), 0 6px 18px rgba(0,0,0,0.4);
+    transition:transform .4s ease, box-shadow .4s ease;
+  }
+  .brand:hover img{transform:scale(1.06) rotate(-4deg);box-shadow:0 0 0 5px rgba(200,161,94,0.22), 0 6px 18px rgba(0,0,0,0.45);}
+  .nav-wrap{display:flex;align-items:center;gap:1.4rem;margin-left:auto;}
+  nav{display:flex;gap:2.4rem;align-items:center;}
+  nav a{font-size:0.86rem;letter-spacing:0.04em;text-transform:uppercase;position:relative;padding-bottom:4px;color:var(--cream-dim);transition:color .3s;}
+  nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .35s ease;}
+  nav a:hover, nav a.active{color:var(--cream);}
+  nav a:hover::after, nav a.active::after{width:100%;}
+  .nav-cta{border:1px solid var(--gold);padding:0.6rem 1.3rem;border-radius:2px;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold)!important;}
+  .nav-cta::after{display:none;} .nav-cta:hover{background:var(--gold);color:var(--charcoal)!important;}
+  .lang-switch{display:flex;gap:0.3rem;}
+  .lang-btn{
+    background:transparent;border:1px solid var(--line);color:var(--cream-dim);
+    font-family:'Manrope',sans-serif;font-size:0.72rem;letter-spacing:0.06em;font-weight:600;
+    padding:0.42rem 0.7rem;border-radius:2px;cursor:pointer;transition:all .3s ease;
+  }
+  .lang-btn.active{background:var(--gold);border-color:var(--gold);color:var(--charcoal);}
+  .lang-btn:not(.active):hover{border-color:var(--gold);color:var(--cream);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:120;}
+  .burger span{width:26px;height:1.5px;background:var(--cream);transition:.3s;}
+
+  .page-hero{
+    padding:11rem 0 3.5rem;text-align:center;position:relative;
+    background:linear-gradient(rgba(20,18,16,0.7), rgba(20,18,16,0.97)), url('img/atmosphere-crowd.jpg') center 20%/cover;
+  }
+  .page-hero h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:0.8rem 0 1rem;}
+  .page-hero p{color:var(--cream-dim);max-width:56ch;margin:0 auto;line-height:1.7;}
+
+  .filters{display:flex;justify-content:center;gap:0.7rem;margin:2.6rem 0 3.5rem;flex-wrap:wrap;}
+  .filter-btn{
+    padding:0.7rem 1.5rem;border:1px solid var(--line);border-radius:20px;background:transparent;color:var(--cream-dim);
+    font-family:'Manrope',sans-serif;font-size:0.8rem;letter-spacing:0.05em;text-transform:uppercase;cursor:pointer;transition:all .3s ease;
+  }
+  .filter-btn.active{background:var(--gold);border-color:var(--gold);color:var(--charcoal);font-weight:600;}
+  .filter-btn:not(.active):hover{border-color:var(--gold);color:var(--cream);}
+
+  .grid{
+    display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:0.7rem;padding-bottom:6rem;
+  }
+  .cell{position:relative;overflow:hidden;border-radius:2px;cursor:pointer;opacity:0;transform:translateY(30px);transition:opacity .7s ease, transform .7s ease;}
+  .cell.in{opacity:1;transform:translateY(0);}
+  .cell img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1), filter .5s ease;filter:saturate(0.92) brightness(0.94);}
+  .cell:hover img{transform:scale(1.09);filter:saturate(1.05) brightness(1);}
+  .cell .tag{
+    position:absolute;left:1rem;bottom:1rem;z-index:2;font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--cream);opacity:0;transform:translateY(8px);transition:all .4s ease;
+  }
+  .cell:hover .tag{opacity:1;transform:translateY(0);}
+  .cell::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg, rgba(20,18,16,0.75), transparent 55%);opacity:0;transition:opacity .4s ease;z-index:1;}
+  .cell:hover::after{opacity:1;}
+  .cell .plus{position:absolute;top:1rem;right:1rem;z-index:2;width:34px;height:34px;border:1px solid rgba(239,231,216,0.5);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(0.7);transition:all .4s ease;color:var(--cream);font-size:1.1rem;}
+  .cell:hover .plus{opacity:1;transform:scale(1);}
+
+  .c-tall{grid-row:span 2;}
+  .c-wide{grid-column:span 2;}
+
+  .ig-note{
+    text-align:center;padding:0 0 7rem;
+  }
+  .ig-note p{color:var(--cream-dim);margin-bottom:1.2rem;}
+  .btn{display:inline-flex;align-items:center;gap:0.6rem;padding:0.9rem 1.8rem;border-radius:2px;font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:600;transition:all .35s ease;border:1px solid var(--gold);color:var(--gold);}
+  .btn:hover{background:var(--gold);color:var(--charcoal);transform:translateY(-2px);}
+
+  /* Lightbox */
+  .lightbox{position:fixed;inset:0;background:rgba(10,9,8,0.96);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s ease, visibility .4s ease;}
+  .lightbox.open{opacity:1;visibility:visible;}
+  .lightbox img{max-width:88vw;max-height:82vh;object-fit:contain;border-radius:2px;box-shadow:0 30px 80px rgba(0,0,0,0.6);transform:scale(0.94);transition:transform .4s ease;}
+  .lightbox.open img{transform:scale(1);}
+  .lightbox .cap{position:absolute;bottom:2.2rem;left:0;right:0;text-align:center;color:var(--cream-dim);font-size:0.85rem;letter-spacing:0.04em;}
+  .lb-close, .lb-prev, .lb-next{
+    position:absolute;color:var(--cream);background:rgba(239,231,216,0.08);border:1px solid var(--line);
+    width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;
+    font-size:1.2rem;transition:all .3s ease;
+  }
+  .lb-close:hover, .lb-prev:hover, .lb-next:hover{background:var(--gold);color:var(--charcoal);border-color:var(--gold);}
+  .lb-close{top:2rem;right:2rem;}
+  .lb-prev{left:2rem;top:50%;transform:translateY(-50%);}
+  .lb-next{right:2rem;top:50%;transform:translateY(-50%);}
+
+  footer{padding:3.5rem 0 2rem;border-top:1px solid var(--line);text-align:center;color:var(--cream-dim);font-size:0.82rem;}
+  footer a{color:var(--gold);}
+
+  @media (max-width:900px){
+    nav{position:fixed;top:0;right:0;height:100svh;width:78vw;max-width:340px;background:var(--charcoal-2);
+      flex-direction:column;justify-content:center;align-items:flex-start;padding:0 3rem;gap:1.6rem;
+      transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.7,.2,1);border-left:1px solid var(--line);}
+    nav.open{transform:translateX(0);}
+    .burger{display:flex;}
+    .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px;}
+    .c-wide{grid-column:span 2;}
+    .lb-prev{left:0.6rem;} .lb-next{right:0.6rem;}
+    .lb-close{top:1rem;right:1rem;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <a href="index.html" class="brand"><img src="img/logo.jpg" alt="Bu&Khari">Bu&Khari</a>
+  <div class="nav-wrap">
+    <nav id="mainNav">
+      <a href="index.html" data-ru="Главная" data-en="Home">Главная</a>
+      <a href="menu.html" data-ru="Меню" data-en="Menu">Меню</a>
+      <a href="gallery.html" class="active" data-ru="Галерея" data-en="Gallery">Галерея</a>
+      <a href="contacts.html" data-ru="Контакты" data-en="Contacts">Контакты</a>
+      <a href="https://www.instagram.com/budakhari.tbilisi" target="_blank" rel="noopener" class="nav-cta">Instagram</a>
+    </nav>
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn active" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Interior · Wine Shop · Atmosphere</span>
+    <h1 data-ru="Галерея" data-en="Gallery">Галерея</h1>
+    <p data-ru="Медная барная стойка, стеллажи с натуральным вином и вечера под живую музыку — таким Bu&Khari видят гости." data-en="A copper bar counter, shelves of natural wine and evenings with live music — this is Bu&Khari through our guests' eyes.">Медная барная стойка, стеллажи с натуральным вином и вечера под живую музыку — таким Bu&Khari видят гости.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="filters">
+    <button class="filter-btn active" data-f="all" data-ru="Все фото" data-en="All Photos">Все фото</button>
+    <button class="filter-btn" data-f="interior" data-ru="Интерьер" data-en="Interior">Интерьер</button>
+    <button class="filter-btn" data-f="wine" data-ru="Винный шоп" data-en="Wine Shop">Винный шоп</button>
+    <button class="filter-btn" data-f="atmo" data-ru="Атмосфера" data-en="Atmosphere">Атмосфера</button>
+  </div>
+
+  <div class="grid" id="grid">
+    <div class="cell c-tall" data-cat="wine" data-full="img/hero-wineshop.jpg" data-cap-ru="Винный шоп — витрина натуральных вин" data-cap-en="The wine shop — natural wine on display">
+      <img src="img/hero-wineshop.jpg" loading="lazy" alt="Винный шоп Bu&Khari"><span class="plus">+</span><span class="tag" data-ru="Винный шоп" data-en="Wine Shop">Винный шоп</span>
+    </div>
+    <div class="cell" data-cat="interior" data-full="img/bar-counter.jpg" data-cap-ru="Медная барная стойка" data-cap-en="The copper bar counter">
+      <img src="img/bar-counter.jpg" loading="lazy" alt="Барная стойка"><span class="plus">+</span><span class="tag" data-ru="Интерьер" data-en="Interior">Интерьер</span>
+    </div>
+    <div class="cell" data-cat="atmo" data-full="img/flowers-room.jpg" data-cap-ru="Зал с фамильными портретами" data-cap-en="The dining room with family portraits">
+      <img src="img/flowers-room.jpg" loading="lazy" alt="Обеденный зал"><span class="plus">+</span><span class="tag" data-ru="Атмосфера" data-en="Atmosphere">Атмосфера</span>
+    </div>
+    <div class="cell c-wide" data-cat="atmo" data-full="img/atmosphere-crowd.jpg" data-cap-ru="Живой вечер в Bu&Khari" data-cap-en="A live evening at Bu&Khari">
+      <img src="img/atmosphere-crowd.jpg" loading="lazy" alt="Вечер с диджеем"><span class="plus">+</span><span class="tag" data-ru="Атмосфера" data-en="Atmosphere">Атмосфера</span>
+    </div>
+    <div class="cell" data-cat="interior" data-full="img/wine-wall.jpg" data-cap-ru="Стеллажи натуральных вин" data-cap-en="Shelves of natural wine">
+      <img src="img/wine-wall.jpg" loading="lazy" alt="Стена вина"><span class="plus">+</span><span class="tag" data-ru="Интерьер" data-en="Interior">Интерьер</span>
+    </div>
+    <div class="cell" data-cat="wine" data-full="img/ceramics.jpg" data-cap-ru="Керамика ручной работы на баре" data-cap-en="Handmade ceramics at the bar">
+      <img src="img/ceramics.jpg" loading="lazy" alt="Керамические стаканы"><span class="plus">+</span><span class="tag" data-ru="Детали" data-en="Details">Детали</span>
+    </div>
+  </div>
+
+  <div class="ig-note">
+    <p data-ru="Больше моментов — в нашем Instagram, обновляется каждую неделю." data-en="More moments in our Instagram — updated every week.">Больше моментов — в нашем Instagram, обновляется каждую неделю.</p>
+    <a href="https://www.instagram.com/budakhari.tbilisi" target="_blank" rel="noopener" class="btn">@budakhari.tbilisi</a>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <div class="lb-close" id="lbClose">✕</div>
+  <div class="lb-prev" id="lbPrev">‹</div>
+  <img src="" alt="" id="lbImg">
+  <div class="lb-next" id="lbNext">›</div>
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>Bu&Khari · пр. Руставели 37, Тбилиси · <a href="tel:+995591121105">+995 591 12 11 05</a> · <a href="contacts.html" data-ru="Контакты" data-en="Contacts">Контакты</a></p>
+  </div>
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('mainNav');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Filters
+  const cells = Array.from(document.querySelectorAll('.cell'));
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.f;
+      cells.forEach(c=>{
+        c.style.display = (f==='all' || c.dataset.cat===f) ? '' : 'none';
+      });
+    });
+  });
+
+  // Reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.1});
+  cells.forEach(c=>io.observe(c));
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  let currentIndex = 0;
+  function currentLang(){ return document.documentElement.lang || 'ru'; }
+  function visibleCells(){ return cells.filter(c => c.style.display !== 'none'); }
+  function openLB(i){
+    const vc = visibleCells();
+    currentIndex = i;
+    const c = vc[currentIndex];
+    const lang = currentLang();
+    const cap = lang==='en' ? c.dataset.capEn : c.dataset.capRu;
+    lbImg.src = c.dataset.full;
+    lbImg.alt = cap;
+    lbCap.textContent = cap;
+    lightbox.classList.add('open');
+  }
+  cells.forEach((c)=>{
+    c.addEventListener('click', ()=>{
+      const vc = visibleCells();
+      openLB(vc.indexOf(c));
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', ()=>lightbox.classList.remove('open'));
+  lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) lightbox.classList.remove('open'); });
+  document.getElementById('lbNext').addEventListener('click', ()=>{
+    const vc = visibleCells(); currentIndex = (currentIndex+1)%vc.length; openLB(currentIndex);
+  });
+  document.getElementById('lbPrev').addEventListener('click', ()=>{
+    const vc = visibleCells(); currentIndex = (currentIndex-1+vc.length)%vc.length; openLB(currentIndex);
+  });
+  document.addEventListener('keydown', (e)=>{
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key==='Escape') lightbox.classList.remove('open');
+    if(e.key==='ArrowRight') document.getElementById('lbNext').click();
+    if(e.key==='ArrowLeft') document.getElementById('lbPrev').click();
+  });
+
+  // ---- Language switching ----
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+    document.querySelectorAll('[data-ru]').forEach(el=>{ el.textContent = lang==='en' ? el.dataset.en : el.dataset.ru; });
+    localStorage.setItem('bkLang', lang);
+  }
+  document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click', ()=>setLang(b.dataset.lang)));
+  setLang(localStorage.getItem('bkLang') || 'ru');
+</script>
+
+</body>
+</html>

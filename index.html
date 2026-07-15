@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bu&Khari — винный бар и кухня в Тбилиси</title>
+<meta name="description" content="Bu&Khari — натуральное грузинское вино, авторская кухня и винный шоп в историческом доме на проспекте Руставели, Тбилиси.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#141210;
+    --charcoal-2:#1c1916;
+    --wine:#5e1a22;
+    --wine-bright:#8a2a35;
+    --teal:#1f4d47;
+    --teal-bright:#2f7267;
+    --cream:#efe7d8;
+    --cream-dim:#c9bfab;
+    --gold:#c8a15e;
+    --line: rgba(239,231,216,0.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--charcoal);
+    color:var(--cream);
+    font-family:'Manrope',sans-serif;
+    font-weight:400;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;font-weight:500;letter-spacing:0.01em;}
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.28em;
+    font-size:0.72rem;
+    color:var(--gold);
+    font-weight:600;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:0 6vw;}
+
+  /* ---------- Loader ---------- */
+  #loader{
+    position:fixed;inset:0;z-index:999;background:var(--charcoal);
+    display:flex;align-items:center;justify-content:center;
+    transition:opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #loader img{width:64px;opacity:0.9;animation:pulse 1.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:0.4;transform:scale(0.94);}50%{opacity:1;transform:scale(1.04);}}
+  #loader.hide{opacity:0;visibility:hidden;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.6rem 6vw;
+    transition:background 0.4s ease, padding 0.4s ease, border-color .4s ease;
+    border-bottom:1px solid transparent;
+    gap:1.2rem;
+  }
+  header.scrolled{
+    background:rgba(20,18,16,0.86);
+    backdrop-filter:blur(10px);
+    padding:1rem 6vw;
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:0.9rem;font-family:'Fraunces',serif;font-size:1.4rem;letter-spacing:0.02em;}
+  .brand img{
+    width:52px;height:52px;border-radius:50%;background:var(--cream);object-fit:contain;padding:6px;
+    border:1.5px solid var(--gold);box-shadow:0 0 0 4px rgba(200,161,94,0.14), 0 6px 18px rgba(0,0,0,0.4);
+    transition:transform .4s ease, box-shadow .4s ease;
+  }
+  .brand:hover img{transform:scale(1.06) rotate(-4deg);box-shadow:0 0 0 5px rgba(200,161,94,0.22), 0 6px 18px rgba(0,0,0,0.45);}
+  .nav-wrap{display:flex;align-items:center;gap:1.4rem;margin-left:auto;}
+  nav{display:flex;gap:2.4rem;align-items:center;}
+  nav a{
+    font-size:0.86rem;letter-spacing:0.04em;text-transform:uppercase;
+    position:relative;padding-bottom:4px;color:var(--cream-dim);
+    transition:color .3s ease;
+  }
+  nav a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);
+    transition:width .35s ease;
+  }
+  nav a:hover, nav a.active{color:var(--cream);}
+  nav a:hover::after, nav a.active::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--gold);padding:0.6rem 1.3rem;border-radius:2px;
+    font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold)!important;
+  }
+  .nav-cta::after{display:none;}
+  .nav-cta:hover{background:var(--gold);color:var(--charcoal)!important;}
+  .lang-switch{display:flex;gap:0.3rem;}
+  .lang-btn{
+    background:transparent;border:1px solid var(--line);color:var(--cream-dim);
+    font-family:'Manrope',sans-serif;font-size:0.72rem;letter-spacing:0.06em;font-weight:600;
+    padding:0.42rem 0.7rem;border-radius:2px;cursor:pointer;transition:all .3s ease;
+  }
+  .lang-btn.active{background:var(--gold);border-color:var(--gold);color:var(--charcoal);}
+  .lang-btn:not(.active):hover{border-color:var(--gold);color:var(--cream);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:120;}
+  .burger span{width:26px;height:1.5px;background:var(--cream);transition:.3s;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;height:100svh;min-height:560px;display:flex;align-items:flex-end;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(20,18,16,0.35) 0%, rgba(20,18,16,0.35) 45%, rgba(20,18,16,0.96) 100%), url('img/hero-wineshop.jpg') center 30%/cover no-repeat;
+    transform:scale(1.08);
+    animation:heroZoom 18s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom{from{transform:scale(1.08);}to{transform:scale(1.16);}}
+  .hero-content{position:relative;z-index:2;padding:0 6vw 6.5rem;width:100%;}
+  .hero-content .eyebrow{opacity:0;animation:riseIn 1s ease .3s forwards;}
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5.6rem);
+    line-height:0.98;
+    max-width:16ch;
+    margin:0.6rem 0 1.4rem;
+    opacity:0;animation:riseIn 1s ease .5s forwards;
+  }
+  .hero p{
+    max-width:44ch;font-size:1.05rem;color:var(--cream-dim);line-height:1.6;margin-bottom:2.2rem;
+    opacity:0;animation:riseIn 1s ease .7s forwards;
+  }
+  .hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:riseIn 1s ease .9s forwards;}
+  @keyframes riseIn{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:0.6rem;
+    padding:0.95rem 1.9rem;border-radius:2px;font-size:0.82rem;
+    letter-spacing:0.08em;text-transform:uppercase;font-weight:600;
+    transition:all .35s ease;border:1px solid transparent;cursor:pointer;
+  }
+  .btn-solid{background:var(--gold);color:var(--charcoal);}
+  .btn-solid:hover{background:var(--cream);transform:translateY(-2px);}
+  .btn-outline{border-color:rgba(239,231,216,0.4);color:var(--cream);}
+  .btn-outline:hover{border-color:var(--cream);background:rgba(239,231,216,0.08);transform:translateY(-2px);}
+
+  .scroll-cue{
+    position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+    color:var(--cream-dim);font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  .scroll-cue .line{width:1px;height:34px;background:linear-gradient(var(--gold), transparent);}
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease, transform .9s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .stagger .reveal:nth-child(1){transition-delay:.05s;}
+  .stagger .reveal:nth-child(2){transition-delay:.15s;}
+  .stagger .reveal:nth-child(3){transition-delay:.25s;}
+  .stagger .reveal:nth-child(4){transition-delay:.35s;}
+
+  /* ---------- About ---------- */
+  .about{padding:9rem 0 7rem;position:relative;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;}
+  .about-media{position:relative;}
+  .about-media img{border-radius:2px;width:100%;height:560px;object-fit:cover;}
+  .about-media .frame{
+    position:absolute;top:22px;left:22px;right:-22px;bottom:-22px;
+    border:1px solid var(--gold);border-radius:2px;z-index:-1;
+  }
+  .about h2{font-size:clamp(2rem,3.4vw,3rem);margin:0.8rem 0 1.4rem;line-height:1.08;}
+  .about p{color:var(--cream-dim);line-height:1.85;font-size:1.02rem;margin-bottom:1.1rem;}
+  .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.4rem;padding-top:2.2rem;border-top:1px solid var(--line);}
+  .stat b{display:block;font-family:'Fraunces',serif;font-size:2.1rem;color:var(--gold);font-weight:500;}
+  .stat span{font-size:0.76rem;color:var(--cream-dim);text-transform:uppercase;letter-spacing:0.06em;}
+
+  /* ---------- Wine strip ---------- */
+  .strip{
+    padding:6rem 0;background:var(--charcoal-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .strip-head{text-align:center;max-width:640px;margin:0 auto 3.5rem;}
+  .strip-head h2{font-size:clamp(2rem,3.2vw,2.8rem);margin-top:0.6rem;}
+  .strip-head p{color:var(--cream-dim);margin-top:1rem;line-height:1.7;}
+  .strip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);}
+  .strip-card{
+    background:var(--charcoal-2);padding:2.6rem 2.2rem;transition:background .4s ease;
+    position:relative;overflow:hidden;
+  }
+  .strip-card:hover{background:#221e19;}
+  .strip-card .num{font-family:'Fraunces',serif;font-size:0.85rem;color:var(--gold);}
+  .strip-card h3{font-size:1.4rem;margin:0.9rem 0 0.7rem;}
+  .strip-card p{color:var(--cream-dim);font-size:0.92rem;line-height:1.7;}
+
+  /* ---------- Gallery teaser ---------- */
+  .gteaser{padding:8rem 0;}
+  .gteaser-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;gap:2rem;flex-wrap:wrap;}
+  .gteaser-head h2{font-size:clamp(2rem,3.4vw,2.9rem);}
+  .gteaser-grid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:120px;gap:0.6rem;}
+  .gteaser-grid a{grid-column:span 2;grid-row:span 2;overflow:hidden;border-radius:2px;position:relative;}
+  .gteaser-grid a:nth-child(1){grid-column:span 3;grid-row:span 3;}
+  .gteaser-grid a:nth-child(4){grid-column:span 3;grid-row:span 2;}
+  .gteaser-grid img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1), filter .5s ease;filter:saturate(0.9) brightness(0.92);}
+  .gteaser-grid a:hover img{transform:scale(1.08);filter:saturate(1.05) brightness(1);}
+  .gteaser-grid a::before{
+    content:'';position:absolute;inset:0;background:linear-gradient(0deg, rgba(20,18,16,0.55), transparent 40%);
+    opacity:0;transition:opacity .4s ease;z-index:1;
+  }
+  .gteaser-grid a:hover::before{opacity:1;}
+
+  /* ---------- Reviews ---------- */
+  .reviews{padding:8rem 0;background:var(--charcoal-2);border-top:1px solid var(--line);position:relative;overflow:hidden;}
+  .reviews-head{text-align:center;margin-bottom:1rem;}
+  .reviews-head h2{font-size:clamp(2rem,3.2vw,2.8rem);margin-top:0.6rem;}
+  .rating-row{display:flex;justify-content:center;align-items:center;gap:0.9rem;margin:1.4rem 0 3.5rem;color:var(--cream-dim);font-size:0.9rem;flex-wrap:wrap;}
+  .stars{color:var(--gold);letter-spacing:2px;}
+  .rv-track-wrap{overflow:hidden;position:relative;}
+  .rv-track-wrap::before, .rv-track-wrap::after{
+    content:'';position:absolute;top:0;bottom:0;width:8vw;z-index:2;pointer-events:none;
+  }
+  .rv-track-wrap::before{left:0;background:linear-gradient(90deg, var(--charcoal-2), transparent);}
+  .rv-track-wrap::after{right:0;background:linear-gradient(270deg, var(--charcoal-2), transparent);}
+  .rv-track{display:flex;gap:1.4rem;width:max-content;animation:scrollRev 42s linear infinite;}
+  .rv-track:hover{animation-play-state:paused;}
+  @keyframes scrollRev{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .rv-card{
+    width:340px;flex-shrink:0;background:var(--charcoal);border:1px solid var(--line);border-radius:3px;
+    padding:2rem;
+  }
+  .rv-card .stars{display:block;margin-bottom:1rem;font-size:0.95rem;}
+  .rv-card p{color:var(--cream-dim);font-size:0.94rem;line-height:1.7;font-style:italic;min-height:auto;}
+  .rv-card footer{display:flex;justify-content:space-between;align-items:center;margin-top:1.3rem;padding-top:1rem;border-top:1px solid var(--line);}
+  .rv-card .name{font-family:'Fraunces',serif;font-size:0.98rem;}
+  .rv-card .src{font-size:0.68rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    padding:8rem 0;text-align:center;position:relative;
+    background:linear-gradient(rgba(20,18,16,0.82), rgba(20,18,16,0.92)), url('img/wine-wall.jpg') center/cover fixed;
+  }
+  .cta-band .eyebrow{display:block;margin-bottom:1rem;}
+  .cta-band h2{font-size:clamp(2.1rem,4.4vw,3.6rem);max-width:16ch;margin:0 auto 2rem;line-height:1.12;}
+  .cta-band .btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:4.5rem 0 2.5rem;border-top:1px solid var(--line);}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:3rem;}
+  .foot-brand{display:flex;align-items:center;gap:0.8rem;font-family:'Fraunces',serif;font-size:1.3rem;margin-bottom:1rem;}
+  .foot-brand img{width:42px;height:42px;border-radius:50%;background:var(--cream);padding:5px;border:1.5px solid var(--gold);box-shadow:0 0 0 3px rgba(200,161,94,0.12);}
+  footer h3{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:1.1rem;font-family:'Manrope',sans-serif;font-weight:600;}
+  footer p, footer a{color:var(--cream-dim);font-size:0.92rem;line-height:2;}
+  footer a:hover{color:var(--cream);}
+  .foot-bottom{display:flex;justify-content:space-between;padding-top:2rem;border-top:1px solid var(--line);color:var(--cream-dim);font-size:0.78rem;flex-wrap:wrap;gap:0.8rem;}
+
+  @media (max-width:900px){
+    nav{position:fixed;top:0;right:0;height:100svh;width:78vw;max-width:360px;
+      background:var(--charcoal-2);flex-direction:column;justify-content:center;align-items:flex-start;
+      padding:0 3rem;gap:1.8rem;transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.7,.2,1);
+      border-left:1px solid var(--line);
+    }
+    nav.open{transform:translateX(0);}
+    nav a{font-size:1.1rem;}
+    .burger{display:flex;}
+    .about-grid{grid-template-columns:1fr;gap:3rem;}
+    .about-media img{height:380px;}
+    .about-media .frame{display:none;}
+    .strip-grid{grid-template-columns:1fr;}
+    .gteaser-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;}
+    .gteaser-grid a:nth-child(1){grid-column:span 2;grid-row:span 2;}
+    .gteaser-grid a:nth-child(4){grid-column:span 2;grid-row:span 2;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .cta-band{background-attachment:scroll;}
+  }
+</style>
+</head>
+<body>
+
+<div id="loader"><img src="img/logo.jpg" alt=""></div>
+
+<header id="siteHeader">
+  <a href="index.html" class="brand"><img src="img/logo.jpg" alt="Bu&Khari">Bu&Khari</a>
+  <div class="nav-wrap">
+    <nav id="mainNav">
+      <a href="index.html" class="active" data-ru="Главная" data-en="Home">Главная</a>
+      <a href="menu.html" data-ru="Меню" data-en="Menu">Меню</a>
+      <a href="gallery.html" data-ru="Галерея" data-en="Gallery">Галерея</a>
+      <a href="contacts.html" data-ru="Контакты" data-en="Contacts">Контакты</a>
+      <a href="https://www.instagram.com/budakhari.tbilisi" target="_blank" rel="noopener" class="nav-cta">Instagram</a>
+    </nav>
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn active" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="eyebrow">Natural Wine · Bar · Kitchen · Tbilisi</span>
+    <h1 data-ru="Вино, рождённое землёй Грузии — без компромиссов" data-en="Wine, born from Georgian soil — without compromise">Вино, рождённое землёй Грузии — без компромиссов</h1>
+    <p data-ru="Bu&Khari — винный бар, кухня и лавка в историческом доме Мелик-Азарянца на проспекте Руставели. 65+ натуральных вин от винодела Беки Минадзе и кухня, которая им не уступает." data-en="Bu&Khari is a natural wine bar, kitchen and shop in the historic Melik-Azaryants House on Rustaveli Avenue. 65+ natural wines curated by winemaker Beka Minadze, and a kitchen that matches them.">Bu&Khari — винный бар, кухня и лавка в историческом доме Мелик-Азарянца на проспекте Руставели. 65+ натуральных вин от винодела Беки Минадзе и кухня, которая им не уступает.</p>
+    <div class="hero-actions">
+      <a href="menu.html" class="btn btn-solid" data-ru="Смотреть меню" data-en="View Menu">Смотреть меню</a>
+      <a href="gallery.html" class="btn btn-outline" data-ru="Галерея" data-en="Gallery">Галерея</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span data-ru="Листайте" data-en="Scroll">Листайте</span><span class="line"></span></div>
+</section>
+
+<section class="about">
+  <div class="wrap about-grid">
+    <div class="about-media reveal">
+      <img src="img/bar-counter.jpg" alt="Барная стойка Bu&Khari">
+      <div class="frame"></div>
+    </div>
+    <div>
+      <span class="eyebrow reveal" data-ru="О месте" data-en="About Us">О месте</span>
+      <h2 class="reveal" data-ru="Старые стены. Новый характер." data-en="Old Walls. New Character.">Старые стены. Новый характер.</h2>
+      <p class="reveal" data-ru="Bu&Khari расположился в доме Мелик-Азарянца — памятнике архитектуры на проспекте Руставели. Лепнина, высокие окна и тёплый свет соседствуют здесь с медной барной стойкой, неоновыми вывесками винного шопа и стеллажами, где вино стоит как искусство — на витрине, а не в подвале." data-en="Bu&Khari occupies the Melik-Azaryants House, a heritage building on Rustaveli Avenue. Ornate mouldings, tall windows and warm light meet a copper bar counter, neon wine-shop signage and shelving that displays wine like art — on show, not in a cellar.">Bu&Khari расположился в доме Мелик-Азарянца — памятнике архитектуры на проспекте Руставели. Лепнина, высокие окна и тёплый свет соседствуют здесь с медной барной стойкой, неоновыми вывесками винного шопа и стеллажами, где вино стоит как искусство — на витрине, а не в подвале.</p>
+      <p class="reveal" data-ru="Это одновременно бар, кухня и магазин: можно выпить бокал за столом, устроить дегустацию или унести бутылку домой. Атмосфера — расслабленная и слегка театральная, как и положено месту, где вино — главный герой." data-en="It's a bar, a kitchen and a shop all at once: have a glass at the table, run a tasting, or take a bottle home. The mood is relaxed with a touch of theatre — fitting for a place where wine is the main character.">Это одновременно бар, кухня и магазин: можно выпить бокал за столом, устроить дегустацию или унести бутылку домой. Атмосфера — расслабленная и слегка театральная, как и положено месту, где вино — главный герой.</p>
+      <div class="about-stats">
+        <div class="stat reveal"><b>65+</b><span data-ru="натуральных вин" data-en="natural wines">натуральных вин</span></div>
+        <div class="stat reveal"><b>4.9</b><span data-ru="рейтинг Google" data-en="Google rating">рейтинг Google</span></div>
+        <div class="stat reveal"><b>16:00–01:00</b><span data-ru="часы работы" data-en="opening hours">часы работы</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <div class="strip-head">
+      <span class="eyebrow reveal" data-ru="Философия вина" data-en="Philosophy of Wine">Философия вина</span>
+      <h2 class="reveal" data-ru="Терруар без фильтров" data-en="Terroir, Unfiltered">Терруар без фильтров</h2>
+      <p class="reveal" data-ru="Каждая бутылка на полке Bu&Khari — результат работы небольших грузинских виноделен. Никакой промышленной химии, никакой унификации вкуса." data-en="Every bottle on the Bu&Khari shelf comes from a small Georgian winery. No industrial additives, no flavour uniformity.">Каждая бутылка на полке Bu&Khari — результат работы небольших грузинских виноделен. Никакой промышленной химии, никакой унификации вкуса.</p>
+    </div>
+    <div class="strip-grid stagger">
+      <div class="strip-card reveal">
+        <span class="num">01</span>
+        <h3 data-ru="Микрозоны Грузии" data-en="Georgia's Microzones">Микрозоны Грузии</h3>
+        <p data-ru="Иметрия, Кахети, Картли, Гурия, Аджария — вина из разных регионов страны, каждый со своим характером и сортами: Цоликоури, Чинури, Ркацители, Александроули." data-en="Imereti, Kakheti, Kartli, Guria, Ajara — wines from every corner of the country, each with its own character and grapes: Tsolikouri, Chinuri, Rkatsiteli, Aleksandrouli.">Иметрия, Кахети, Картли, Гурия, Аджария — вина из разных регионов страны, каждый со своим характером и сортами: Цоликоури, Чинури, Ркацители, Александроули.</p>
+      </div>
+      <div class="strip-card reveal">
+        <span class="num">02</span>
+        <h3 data-ru="Винодел Бека Минадзе" data-en="Winemaker Beka Minadze">Винодел Бека Минадзе</h3>
+        <p data-ru="Куратор винной карты — человек, который лично отбирает бутылки для полок и стола, ориентируясь на малые натуральные хозяйства, а не на масс-маркет." data-en="The curator of our wine list personally selects every bottle for the shelf and the table, favouring small natural producers over mass-market names.">Куратор винной карты — человек, который лично отбирает бутылки для полок и стола, ориентируясь на малые натуральные хозяйства, а не на масс-маркет.</p>
+      </div>
+      <div class="strip-card reveal">
+        <span class="num">03</span>
+        <h3 data-ru="От бокала до бутылки" data-en="From Glass to Bottle">От бокала до бутылки</h3>
+        <p data-ru="Хотите продегустировать — бокал от 7 GEL. Понравилось — забирайте бутылку с полки винного шопа домой, вечер продолжится там." data-en="Want to taste first? Glasses start at 7 GEL. Loved it? Take the bottle home from the wine-shop shelf and let the evening continue there.">Хотите продегустировать — бокал от 7 GEL. Понравилось — забирайте бутылку с полки винного шопа домой, вечер продолжится там.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gteaser">
+  <div class="wrap">
+    <div class="gteaser-head">
+      <div>
+        <span class="eyebrow reveal" data-ru="Атмосфера" data-en="Atmosphere">Атмосфера</span>
+        <h2 class="reveal" data-ru="Место, которое хочется рассматривать" data-en="A Place Worth Lingering On">Место, которое хочется рассматривать</h2>
+      </div>
+      <a href="gallery.html" class="btn btn-outline reveal" data-ru="Вся галерея" data-en="Full Gallery">Вся галерея</a>
+    </div>
+    <div class="gteaser-grid">
+      <a href="gallery.html" class="reveal"><img src="img/hero-wineshop.jpg" alt="Винный шоп Bu&Khari" loading="lazy"></a>
+      <a href="gallery.html" class="reveal"><img src="img/wine-wall.jpg" alt="Стена натуральных вин" loading="lazy"></a>
+      <a href="gallery.html" class="reveal"><img src="img/ceramics.jpg" alt="Керамика ручной работы" loading="lazy"></a>
+      <a href="gallery.html" class="reveal"><img src="img/atmosphere-crowd.jpg" alt="Вечер в Bu&Khari" loading="lazy"></a>
+      <a href="gallery.html" class="reveal"><img src="img/flowers-room.jpg" alt="Интерьер зала" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <div class="reviews-head">
+      <span class="eyebrow reveal" data-ru="Отзывы гостей" data-en="Guest Reviews">Отзывы гостей</span>
+      <h2 class="reveal" data-ru="Что говорят те, кто уже был" data-en="What Guests Are Saying">Что говорят те, кто уже был</h2>
+    </div>
+    <div class="rating-row reveal">
+      <span class="stars">★★★★★</span> <span data-ru="4.9 · Google (99 отзывов)" data-en="4.9 · Google (99 reviews)">4.9 · Google (99 отзывов)</span> &nbsp;|&nbsp; <span class="stars">★★★★★</span> <span data-ru="5.0 · TripAdvisor" data-en="5.0 · TripAdvisor">5.0 · TripAdvisor</span>
+    </div>
+  </div>
+  <div class="rv-track-wrap">
+    <div class="rv-track" id="rvTrack">
+      <!-- cards injected by JS (duplicated for seamless loop) -->
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <span class="eyebrow reveal" data-ru="Забронировать столик" data-en="Plan Your Visit">Забронировать столик</span>
+    <h2 class="reveal" data-ru="Вечер с бокалом натурального вина ждёт вас" data-en="An Evening With Natural Wine Awaits">Вечер с бокалом натурального вина ждёт вас</h2>
+    <div class="btns reveal">
+      <a href="contacts.html" class="btn btn-solid" data-ru="Контакты и бронь" data-en="Contacts & Booking">Контакты и бронь</a>
+      <a href="tel:+995591121105" class="btn btn-outline">+995 591 12 11 05</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="img/logo.jpg" alt="">Bu&Khari</div>
+        <p data-ru="Натуральное вино, кухня и винный шоп в историческом доме на проспекте Руставели, Тбилиси." data-en="Natural wine, kitchen and wine shop in a historic house on Rustaveli Avenue, Tbilisi.">Натуральное вино, кухня и винный шоп в историческом доме на проспекте Руставели, Тбилиси.</p>
+      </div>
+      <div>
+        <h3 data-ru="Навигация" data-en="Navigation">Навигация</h3>
+        <p><a href="index.html" data-ru="Главная" data-en="Home">Главная</a></p>
+        <p><a href="menu.html" data-ru="Меню" data-en="Menu">Меню</a></p>
+        <p><a href="gallery.html" data-ru="Галерея" data-en="Gallery">Галерея</a></p>
+        <p><a href="contacts.html" data-ru="Контакты" data-en="Contacts">Контакты</a></p>
+      </div>
+      <div>
+        <h3 data-ru="Контакты" data-en="Contact">Контакты</h3>
+        <p><a href="tel:+995591121105">+995 591 12 11 05</a></p>
+        <p><a href="mailto:budakhari@gmail.com">budakhari@gmail.com</a></p>
+        <p data-ru="пр. Руставели 37, Тбилиси" data-en="37 Rustaveli Ave, Tbilisi">пр. Руставели 37, Тбилиси</p>
+      </div>
+      <div>
+        <h3 data-ru="Часы работы" data-en="Hours">Часы работы</h3>
+        <p data-ru="Пн–Чт, Вс — 16:00–00:00" data-en="Mon–Thu, Sun — 16:00–00:00">Пн–Чт, Вс — 16:00–00:00</p>
+        <p data-ru="Пт–Сб — 16:00–01:00" data-en="Fri–Sat — 16:00–01:00">Пт–Сб — 16:00–01:00</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-ru="© 2026 Bu&Khari. Все права защищены." data-en="© 2026 Bu&Khari. All rights reserved.">© 2026 Bu&Khari. Все права защищены.</span>
+      <span data-ru="Дизайн-концепт вдохновлён Death & Co." data-en="Design concept inspired by Death & Co.">Дизайн-концепт вдохновлён Death & Co.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Loader
+  window.addEventListener('load', () => {
+    document.getElementById('loader').classList.add('hide');
+  });
+
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive:true });
+
+  // Mobile nav
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('mainNav');
+  burger.addEventListener('click', () => {
+    nav.classList.toggle('open');
+    burger.classList.toggle('open');
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Reviews data (real reviews collected from Google/Wanderlog/Yandex Maps/TripAdvisor)
+  const reviews = [
+    { name:'Марина С.', srcRu:'Google', srcEn:'Google', ru:'Очень атмосферное место с необычным вином! Никогда не пробовала таких вкусов. Сомелье прекрасно разбирается и с удовольствием подсказывает.', en:"A very cool, vibe-friendly place with unique wine! I've never tasted such wines before. The sommelier really knows his stuff and loves to share recommendations." },
+    { name:'Caitlin G.', srcRu:'Google', srcEn:'Google', ru:'Наш официант был невероятно доброжелательным и хорошо разбирался в винах — дал отличные рекомендации под настроение вечера.', en:'Our server was so kind and seemed very knowledgeable. He had excellent recommendations.' },
+    { name:'Topias', srcRu:'Google', srcEn:'Google', ru:'Еда и напитки были прекрасны. Сервис на высоте, а интерьер и брендинг — по-настоящему стильные.', en:'Food & drinks were delicious. Service was great and the interior design + branding were really cool.' },
+    { name:'Grace P.', srcRu:'Google', srcEn:'Google', ru:'Порции для дегустации очень щедрые. Цены честные, а бармен — невероятно отзывчивый и терпеливый в объяснениях.', en:'The pours for tasting are quite generous. The prices are super fair and the bartender is extremely helpful!' },
+    { name:'Rebecca H.', srcRu:'Google', srcEn:'Google', ru:'Потрясающий интерьер и отличные винные рекомендации. Плюс шикарный музыкальный подбор весь вечер.', en:'Stunning interiors and great wine recommendations. Awesome soundtrack too.' },
+    { name:'Рома Пухонин', srcRu:'Яндекс Карты', srcEn:'Yandex Maps', ru:'Отличный опыт! Блюда паназиатской кухни превзошли ожидания, а натуральное вино прекрасно дополнило вкусовые оттенки. Сервис на высоте, атмосфера уютная и стильная.', en:'Excellent experience at the new restaurant! The exquisite pan-Asian dishes exceeded expectations. The natural wine perfectly complemented the flavor notes. Service was top-notch, atmosphere cozy and stylish.' },
+    { name:'David', srcRu:'Яндекс Карты', srcEn:'Yandex Maps', ru:'Выделяется на фоне других винных баров — сфокусированы на собственных отлично сделанных натуральных винах. Еда сочетается прекрасно, персонал разбирается в теме.', en:'A standout from the crowd of wine bars, focused on their own well-crafted natural bottles. Food pairs well and staff know their stuff.' },
+    { name:'Beka M.', srcRu:'Яндекс Карты', srcEn:'Yandex Maps', ru:'Отличное место! Много натурального вина и не только.', en:'Super place! Lots of natural wine and more.' },
+  ];
+  const track = document.getElementById('rvTrack');
+  function cardHTML(r, lang){
+    const text = lang==='en' ? r.en : r.ru;
+    const src = lang==='en' ? r.srcEn : r.srcRu;
+    const quote = lang==='en' ? `&ldquo;${text}&rdquo;` : `«${text}»`;
+    return `<div class="rv-card"><span class="stars">★★★★★</span><p>${quote}</p><footer><span class="name">${r.name}</span><span class="src">${src}</span></footer></div>`;
+  }
+  function renderReviews(lang){
+    track.innerHTML = reviews.map(r=>cardHTML(r,lang)).join('') + reviews.map(r=>cardHTML(r,lang)).join('');
+  }
+
+  // ---- Language switching ----
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+    document.querySelectorAll('[data-ru]').forEach(el=>{ el.textContent = lang==='en' ? el.dataset.en : el.dataset.ru; });
+    renderReviews(lang);
+    localStorage.setItem('bkLang', lang);
+  }
+  document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click', ()=>setLang(b.dataset.lang)));
+  setLang(localStorage.getItem('bkLang') || 'ru');
+</script>
+
+</body>
+</html>
